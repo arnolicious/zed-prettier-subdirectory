@@ -1,42 +1,44 @@
-# sv
+# Prettier Formatting with "monorepo" setup
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+## Reproduction Steps
 
-## Creating a project
+1. Clone the repo
+2. Run `bun install` (or any other package manager) in the `/my-svelte-app` directory
+3. Open the root of the repo in Zed
+4. Try to format a .ts file, get the error
 
-If you're seeing this, you've probably already done this step. Congrats!
+## Environment
 
-```sh
-# create a new project
-npx sv create my-app
+- Windows 11 with the repo in WSL
+- Zed
+
+## Error Logs
+
 ```
+2026-02-05T17:02:44+01:00 ERROR [project::lsp_store] (remote server) Formatting failed: Failed to format buffer via external command: npx: command failed with exit code Some(2):
+stdout:
+stderr: [error] /home/<user>/coding/zed-prettier-subdirectory/my-svelte-app/src/routes/sverdle/+page.server.ts: Error: Cannot find package 'prettier-plugin-svelte' imported from /home/<user>/coding/zed-prettier-subdirectory/noop.js
+[error]     at __node_internal_ (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:13001:11)
+[error]     at new NodeError (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:12966:5)
+[error]     at packageResolve (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:13907:9)
+[error]     at moduleResolve (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:13950:18)
+[error]     at defaultResolve (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:14041:16)
+[error]     at resolve2 (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:14058:12)
+[error]     at importFromFile (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:14073:16)
+[error]     at importFromDirectory (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:18314:10)
+[error]     at importPlugin (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:18329:12)
+[error]     at async loadPluginWithoutCache (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:18333:18)
+[error]     at async Promise.all (index 0)
+[error]     at async Promise.all (index 1)
+[error]     at async file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:18719:17
+[error]     at async getContextOptions (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/internal/legacy-cli.mjs:1068:23)
+[error]     at async Context.pushContextPlugins (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/internal/legacy-cli.mjs:1472:21)
+[error]     at async getOptionsForFile (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/internal/legacy-cli.mjs:5539:5)
+[error]     at async formatStdin (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/internal/legacy-cli.mjs:5736:10)
+[error]     at async main (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/internal/legacy-cli.mjs:6216:5)
+[error]     at async Module.run (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/internal/legacy-cli.mjs:6163:5)
 
-To recreate this project with the same configuration:
-
-```sh
-# recreate this project
-bun x sv create --template demo --types ts --add prettier eslint --install bun my-svelte-app
+2026-02-05T17:02:44+01:00 ERROR [project::lsp_store] Formatting failed: RPC request FormatBuffers failed: Failed to format buffer via external command: npx: command failed with exit code Some(2): stdout:  stderr: [error] /home/<user>/coding/zed-prettier-subdirectory/my-svelte-app/src/routes/sverdle/+page.server.ts: Error: Cannot find package 'prettier-plugin-svelte' imported from /home/<user>/coding/zed-prettier-subdirectory/noop.js [error]     at __node_internal_ (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:13001:11) [error]     at new NodeError (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:12966:5) [error]     at packageResolve (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:13907:9) [error]     at moduleResolve (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:13950:18) [error]     at defaultResolve (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:14041:16) [error]     at resolve2 (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:14058:12) [error]     at importFromFile (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:14073:16) [error]     at importFromDirectory (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:18314:10) [error]     at importPlugin (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:18329:12) [error]     at async loadPluginWithoutCache (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:18333:18) [error]     at async Promise.all (index 0) [error]     at async Promise.all (index 1) [error]     at async file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:18719:17 [error]     at async getContextOptions (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/internal/legacy-cli.mjs:1068:23) [error]     at async Context.pushContextPlugins (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/internal/legacy-cli.mjs:1472:21) [error]     at async getOptionsForFile (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/internal/legacy-cli.mjs:5539:5) [error]     at async formatStdin (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/internal/legacy-cli.mjs:5736:10) [error]     at async main (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/internal/legacy-cli.mjs:6216:5) [error]     at async Module.run (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/internal/legacy-cli.mjs:6163:5)
+2026-02-05T17:02:44+01:00 ERROR [remote::remote_client] (remote server) server:error handling message. type:FormatBuffers, error:Failed to format buffer via external command: npx: command failed with exit code Some(2): stdout:  stderr: [error] /home/<user>/coding/zed-prettier-subdirectory/my-svelte-app/src/routes/sverdle/+page.server.ts: Error: Cannot find package 'prettier-plugin-svelte' imported from /home/<user>/coding/zed-prettier-subdirectory/noop.js [error]     at __node_internal_ (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:13001:11) [error]     at new NodeError (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:12966:5) [error]     at packageResolve (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:13907:9) [error]     at moduleResolve (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:13950:18) [error]     at defaultResolve (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:14041:16) [error]     at resolve2 (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:14058:12) [error]     at importFromFile (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:14073:16) [error]     at importFromDirectory (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:18314:10) [error]     at importPlugin (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:18329:12) [error]     at async loadPluginWithoutCache (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:18333:18) [error]     at async Promise.all (index 0) [error]     at async Promise.all (index 1) [error]     at async file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:18719:17 [error]     at async getContextOptions (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/internal/legacy-cli.mjs:1068:23) [error]     at async Context.pushContextPlugins (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/internal/legacy-cli.mjs:1472:21) [error]     at async getOptionsForFile (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/internal/legacy-cli.mjs:5539:5) [error]     at async formatStdin (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/internal/legacy-cli.mjs:5736:10) [error]     at async main (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/internal/legacy-cli.mjs:6216:5) [error]     at async Module.run (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/internal/legacy-cli.mjs:6163:5)
+2026-02-05T17:02:44+01:00 ERROR [crates/editor/src/editor.rs:18888] RPC request FormatBuffers failed: Failed to format buffer via external command: npx: command failed with exit code Some(2): stdout:  stderr: [error] /home/<user>/coding/zed-prettier-subdirectory/my-svelte-app/src/routes/sverdle/+page.server.ts: Error: Cannot find package 'prettier-plugin-svelte' imported from /home/<user>/coding/zed-prettier-subdirectory/noop.js [error]     at __node_internal_ (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:13001:11) [error]     at new NodeError (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:12966:5) [error]     at packageResolve (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:13907:9) [error]     at moduleResolve (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:13950:18) [error]     at defaultResolve (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:14041:16) [error]     at resolve2 (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:14058:12) [error]     at importFromFile (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:14073:16) [error]     at importFromDirectory (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:18314:10) [error]     at importPlugin (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:18329:12) [error]     at async loadPluginWithoutCache (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:18333:18) [error]     at async Promise.all (index 0) [error]     at async Promise.all (index 1) [error]     at async file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/index.mjs:18719:17 [error]     at async getContextOptions (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/internal/legacy-cli.mjs:1068:23) [error]     at async Context.pushContextPlugins (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/internal/legacy-cli.mjs:1472:21) [error]     at async getOptionsForFile (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/internal/legacy-cli.mjs:5539:5) [error]     at async formatStdin (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/internal/legacy-cli.mjs:5736:10) [error]     at async main (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/internal/legacy-cli.mjs:6216:5) [error]     at async Module.run (file:///home/<user>/.npm/_npx/b388654678d519d9/node_modules/prettier/internal/legacy-cli.mjs:6163:5)
 ```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
